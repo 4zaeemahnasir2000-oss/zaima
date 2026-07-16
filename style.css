@@ -1,0 +1,113 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  /* Dreamy warm rose-to-sunset gradient */
+  background: linear-gradient(135deg, #fbcfe8 0%, #f472b6 50%, #db2777 100%);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.cursive-title {
+  font-family: 'Dancing Script', cursive;
+}
+
+/* Styled glassmorphism container */
+.glass-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Soft, glowing keypad buttons */
+.key-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.key-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+.key-btn:active {
+  transform: scale(0.95);
+}
+
+/* Falling Heart/Confetti Styles */
+.heart {
+  position: absolute;
+  color: #ff4d6d;
+  font-size: 1.5rem;
+  pointer-events: none;
+  animation: fall linear forwards;
+  z-index: 5;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(105vh) rotate(360deg);
+  }
+}
+
+/* Flame Flickering Animation */
+@keyframes flicker {
+  0%, 100% { 
+    transform: scale(1) rotate(-2deg); 
+    opacity: 0.9; 
+  }
+  50% { 
+    transform: scale(1.1) rotate(3deg); 
+    opacity: 1; 
+  }
+}
+
+.flame {
+  animation: flicker 0.6s infinite alternate;
+}
+
+/* Smoothly transition any layout or rotation changes */
+.polaroid-card {
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), z-index 0.6s, opacity 0.4s;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Hover effect on the top photo */
+.polaroid-card:hover {
+  transform: scale(1.03) rotate(0deg) !important;
+}
+
+/* Animation class when card is clicked to slide out */
+.polaroid-card.fly-away {
+  transform: translateX(140%) rotate(25deg) scale(0.95) !important;
+  opacity: 0;
+}
+
+/* Bouncy Pop-up Animation for Lyrics */
+.lyric-pop {
+  animation: lyricPopIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  display: inline-block;
+}
+
+@keyframes lyricPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) translateY(10px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
